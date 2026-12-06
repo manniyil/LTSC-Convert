@@ -1,5 +1,5 @@
 # LTSC-Convert
-
+![LTSC-Convert](banner.png)
 Prepares a **Windows 11 IoT Enterprise LTSC 2024 Evaluation** installation for
 activation as the full edition, following the conversion guide the user chose.
 A single small GUI exe, written in Rust with
