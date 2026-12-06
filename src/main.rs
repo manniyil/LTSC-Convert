@@ -27,7 +27,7 @@ const INFO_CARD: Color32 = Color32::from_rgb(17, 40, 68);
 const ACCENT: Color32 = Color32::from_rgb(76, 154, 255);
 /// GitHub repo for the source code. Empty until the repo is public; the About page
 /// shows the "included with the delivery" note until this is set (v0.1.2).
-const SOURCE_URL: &str = "";
+const SOURCE_URL: &str = "https://github.com/manniyil/LTSC-Convert";
 const GREEN: Color32 = Color32::from_rgb(63, 185, 110);
 const GREEN_BTN: Color32 = Color32::from_rgb(45, 150, 85);
 const ORANGE: Color32 = Color32::from_rgb(224, 160, 48);
@@ -378,16 +378,18 @@ impl App {
             ui.label(RichText::new("Convert Evaluation to the Full Edition").size(13.0).color(DIM));
         });
         ui.add_space(8.0);
-        card(ui, INFO_CARD, |ui| {
-            ui.horizontal(|ui| {
-                let (rect, _) = ui.allocate_exact_size(egui::vec2(20.0, 20.0), egui::Sense::hover());
-                let p = ui.painter();
-                p.circle_filled(rect.center(), 10.0, ACCENT);
-                p.text(rect.center(), egui::Align2::CENTER_CENTER, "i", egui::FontId::proportional(13.0), Color32::WHITE);
-                ui.label(RichText::new("It never asks for your product key. You enter that yourself afterwards\nin Settings > System > Activation.").size(12.5).color(TEXT));
+        if *phase != Phase::Finished {
+            card(ui, INFO_CARD, |ui| {
+                ui.horizontal(|ui| {
+                    let (rect, _) = ui.allocate_exact_size(egui::vec2(20.0, 20.0), egui::Sense::hover());
+                    let p = ui.painter();
+                    p.circle_filled(rect.center(), 10.0, ACCENT);
+                    p.text(rect.center(), egui::Align2::CENTER_CENTER, "i", egui::FontId::proportional(13.0), Color32::WHITE);
+                    ui.label(RichText::new("It never asks for your product key. You enter that yourself afterwards\nin Settings > System > Activation.").size(12.5).color(TEXT));
+                });
             });
-        });
-        ui.add_space(8.0);
+            ui.add_space(8.0);
+        }
         card(ui, CARD, |ui| {
             ui.label(RichText::new(format!("This PC: {}  ({})", self.product, self.edition)).size(12.5).color(DIM));
         });
@@ -454,7 +456,7 @@ impl App {
                         }
                     });
                 });
-                ui.add_space(8.0);
+                ui.add_space(4.0);
                 let avail = ui.available_width();
                 ui.horizontal(|ui| {
                     let wl = (avail * 0.52).max(250.0);

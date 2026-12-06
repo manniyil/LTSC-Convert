@@ -5,6 +5,8 @@ activation as the full edition, following the conversion guide the user chose.
 A single small GUI exe, written in Rust with
 [egui/eframe](https://github.com/emilk/egui).
 
+Source: <https://github.com/manniyil/LTSC-Convert>
+
 ## What it does
 
 1. Copies the 20 `IoTEnterpriseS` license files (`.xrm-ms`) into
